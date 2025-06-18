@@ -23,7 +23,8 @@ public class CohereController {
     @PostMapping("/chat")
     public ResponseEntity<Map<String, String>> chat(@RequestBody Map<String, String> payload) {
         String question = payload.get("message");
-        String responseText = cohereChatService.askRAG(question, 5);
+        int tenantID = Integer.parseInt(payload.get("tenantID"));
+        String responseText = cohereChatService.askRAG(question, 5, tenantID);
         Map<String, String> response = new HashMap<>();
         response.put("response", responseText);
         return ResponseEntity.ok(response);

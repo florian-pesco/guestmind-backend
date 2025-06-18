@@ -6,6 +6,8 @@ import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.store.embedding.EmbeddingMatch;
 import dev.langchain4j.store.embedding.EmbeddingSearchRequest;
 import dev.langchain4j.store.embedding.EmbeddingStore;
+import dev.langchain4j.store.embedding.filter.Filter;
+import dev.langchain4j.store.embedding.filter.MetadataFilterBuilder;
 import org.springframework.stereotype.Service;
 import dev.langchain4j.model.output.Response;
 
@@ -30,11 +32,13 @@ public class CohereEmbeddingService {
         embeddingStore.add(embedding, TextSegment.from(text));
     }
 
-    public List<EmbeddingMatch<TextSegment>> findRelevantTexts(String prompt, int topK) {
+    public List<EmbeddingMatch<TextSegment>> findRelevantTexts(String prompt, int topK, int tenantID) {
         Response<Embedding> embeddingResponse = embeddingModel.embed(prompt);
         Embedding promptEmbedding = embeddingResponse.content();
+        Filter tenantFilter = MetadataFilterBuilder.metadataKey("tenantID").isEqualTo(String.valueOf(tenantID));
         EmbeddingSearchRequest embeddingSearchRequest = EmbeddingSearchRequest.builder()
                 .queryEmbedding(promptEmbedding)
+                .filter(tenantFilter)
                 .maxResults(topK)
                 .build();
 

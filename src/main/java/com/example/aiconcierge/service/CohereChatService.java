@@ -35,8 +35,8 @@ public class CohereChatService {
         return response.getText();
     }
 
-    public String askRAG(String userQuestion, int topK) {
-        List<EmbeddingMatch<TextSegment>> matches = embeddingService.findRelevantTexts(userQuestion, topK);
+    public String askRAG(String userQuestion, int topK, int tenantID) {
+        List<EmbeddingMatch<TextSegment>> matches = embeddingService.findRelevantTexts(userQuestion, topK, tenantID);
 
         String context = matches.stream()
                 .map(match -> match.embedded().text())

@@ -35,8 +35,8 @@ public class CohereChatService {
         return response.getText();
     }
 
-    public String askRAG(String userQuestion, int topK, int tenantID) {
-        List<EmbeddingMatch<TextSegment>> matches = embeddingService.findRelevantTexts(userQuestion, topK, tenantID);
+    public String getResponse(String userQuestion, int topK, int tenantID) {
+        List<EmbeddingMatch<TextSegment>> matches = embeddingService.match(userQuestion, topK, tenantID);
 
         String context = matches.stream()
                 .map(match -> match.embedded().text())
@@ -46,8 +46,9 @@ public class CohereChatService {
         String prompt = "You are an AI assistant for a hotel in South Tyrol.\n" +
                 "\n" +
                 "Use the context below to answer the question as clearly and helpfully as possible.\n" +
-                "If the answer is not in the context, say \"I'm not sure based on what I know.\"\n" +
-                context + "\n\nQuestion: " + userQuestion;
+                "If the answer is not in the context, say that you dont have the context but try to answer the question.\n" +
+                "Always respond in the language the prompt is written in.\n" +
+                context + "\nQuestion: " + userQuestion;
 
         return ask(prompt);
     }

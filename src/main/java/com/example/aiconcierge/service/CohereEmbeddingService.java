@@ -32,7 +32,7 @@ public class CohereEmbeddingService {
         embeddingStore.add(embedding, TextSegment.from(text));
     }
 
-    public List<EmbeddingMatch<TextSegment>> findRelevantTexts(String prompt, int topK, int tenantID) {
+    public List<EmbeddingMatch<TextSegment>> match(String prompt, int topK, int tenantID) {
         Response<Embedding> embeddingResponse = embeddingModel.embed(prompt);
         Embedding promptEmbedding = embeddingResponse.content();
         Filter tenantFilter = MetadataFilterBuilder.metadataKey("tenantID").isEqualTo(String.valueOf(tenantID));

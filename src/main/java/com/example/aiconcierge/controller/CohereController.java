@@ -27,9 +27,22 @@ public class CohereController {
     public ResponseEntity<Map<String, String>> chat(@RequestBody Map<String, String> payload) {
         String question = payload.get("message");
         int tenantID = Integer.parseInt(payload.get("tenantID"));
-        promptLoggingService.savePrompt(question, tenantID);
-        String responseText = cohereChatService.askRAG(question, 5, tenantID);
+
         Map<String, String> response = new HashMap<>();
+
+        //Dev purposes
+        if (question.equalsIgnoreCase("ping")) {
+            response.put("response", "pong");
+            return ResponseEntity.ok(response);
+        }
+        else if (question.equalsIgnoreCase("pong")) {
+            response.put("response", "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren");
+            return ResponseEntity.ok(response);
+        }
+
+        promptLoggingService.savePrompt(question, tenantID);
+        String responseText = cohereChatService.getResponse(question, 5, tenantID);
+
         response.put("response", responseText);
         return ResponseEntity.ok(response);
     }

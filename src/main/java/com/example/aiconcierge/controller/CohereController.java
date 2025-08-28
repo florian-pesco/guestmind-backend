@@ -40,8 +40,9 @@ public class CohereController {
             return ResponseEntity.ok(response);
         }
 
-        promptLoggingService.savePrompt(question, tenantID);
+
         String responseText = cohereChatService.getResponse(question, 5, tenantID);
+        promptLoggingService.savePromptAndAnswer(question, responseText, tenantID).subscribe();
 
         response.put("response", responseText);
         return ResponseEntity.ok(response);
